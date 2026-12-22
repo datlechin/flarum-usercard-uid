@@ -1,14 +1,18 @@
 # UserCard UID
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg) [![Latest Stable Version](https://img.shields.io/packagist/v/datlechin/flarum-usercard-uid.svg)](https://packagist.org/packages/datlechin/flarum-usercard-uid) [![Total Downloads](https://img.shields.io/packagist/dt/datlechin/flarum-usercard-uid.svg)](https://packagist.org/packages/datlechin/flarum-usercard-uid)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md) [![Latest Stable Version](https://img.shields.io/packagist/v/datlechin/flarum-usercard-uid.svg)](https://packagist.org/packages/datlechin/flarum-usercard-uid) [![Total Downloads](https://img.shields.io/packagist/dt/datlechin/flarum-usercard-uid.svg)](https://packagist.org/packages/datlechin/flarum-usercard-uid)
 
-A [Flarum](http://flarum.org) extension. Show the user id on the usercard.
+A [Flarum](https://flarum.org) extension. Shows the user ID on the user card.
 
 ![](https://github.com/datlechin/static/blob/main/datlechin-flarum-usercard-uid.png?raw=true)
 
+## Features
+
+- Shows "User ID: N" on the user card, on profile pages and when hovering over a post author.
+
 ## Installation
 
-Install with composer:
+Requires Flarum 2.0.
 
 ```sh
 composer require datlechin/flarum-usercard-uid:"*"
