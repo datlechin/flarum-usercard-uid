@@ -1,5 +1,4 @@
 datlechin-usercard-uid:
-  admin:
-
   forum:
-    uid_text: "User ID: {uid}"
+    user:
+      id_text: "User ID: {id}"

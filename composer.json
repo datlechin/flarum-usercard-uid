@@ -1,15 +1,29 @@
 {
     "name": "datlechin/flarum-usercard-uid",
-    "description": "Show the user id on the usercard.",
+    "description": "Show the user ID on the user card.",
     "keywords": [
         "flarum",
         "flarum-extension",
-        "usercard uid"
+        "user card",
+        "user id"
     ],
     "type": "flarum-extension",
     "license": "MIT",
+    "support": {
+        "issues": "https://github.com/datlechin/flarum-usercard-uid/issues",
+        "source": "https://github.com/datlechin/flarum-usercard-uid",
+        "forum": "https://discuss.flarum.org/d/29781"
+    },
+    "homepage": "https://nqd.vn",
+    "funding": [
+        {
+            "type": "github",
+            "url": "https://github.com/sponsors/datlechin"
+        }
+    ],
     "require": {
-        "flarum/core": "^1.0.0"
+        "php": "^8.2",
+        "flarum/core": "^2.0"
     },
     "authors": [
         {
@@ -18,16 +32,6 @@
             "role": "Developer"
         }
     ],
-    "support": {
-        "source": "https://github.com/datlechin/flarum-usercard-uid",
-        "forum": "https://discuss.flarum.org/d/29781"
-    },
-    "homepage": "https://ngoquocdat.com",
-    "autoload": {
-        "psr-4": {
-            "Datlechin\\UserCardUID\\": "src/"
-        }
-    },
     "extra": {
         "flarum-extension": {
             "title": "UserCard UID",
@@ -45,15 +49,48 @@
                 "js": true,
                 "jsCommon": false,
                 "css": false,
+                "locale": true,
                 "gitConf": true,
                 "githubActions": true,
                 "prettier": true,
-                "typescript": false,
+                "typescript": true,
                 "bundlewatch": false,
-                "backendTesting": false,
+                "frontendTesting": false,
+                "backendTesting": true,
+                "phpstan": true,
                 "editorConfig": true,
                 "styleci": true
             }
         }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "autoload-dev": {
+        "psr-4": {
+            "Datlechin\\UserCardUID\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": [
+            "@test:integration"
+        ],
+        "test:integration": "phpunit -c tests/phpunit.integration.xml",
+        "test:setup": "@php tests/integration/setup.php",
+        "analyse:phpstan": [
+            "@php tests/phpstan-setup.php",
+            "phpstan analyse"
+        ],
+        "clear-cache:phpstan": "phpstan clear-result-cache"
+    },
+    "scripts-descriptions": {
+        "test": "Runs all tests.",
+        "test:integration": "Runs all integration tests.",
+        "test:setup": "Sets up a database for use with integration tests. Execute this only once.",
+        "analyse:phpstan": "Run static analysis"
+    },
+    "require-dev": {
+        "flarum/testing": "^2.0",
+        "flarum/phpstan": "^2.0",
+        "laravel/pint": "^1.18"
     }
 }
